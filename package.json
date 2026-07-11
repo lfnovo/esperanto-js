@@ -1,5 +1,5 @@
 {
-  "name": "esperanto-js",
+  "name": "@lfnovo/esperanto",
   "version": "0.1.0",
   "description": "A light-weight, production-ready, unified interface for various AI model providers",
   "keywords": [
@@ -23,10 +23,10 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/lfnovo/esperanto-js"
+    "url": "git+https://github.com/lfnovo/esperanto-js.git"
   },
   "type": "module",
-  "module": "src/index.ts",
+  "module": "dist/index.js",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
   "exports": {
@@ -42,6 +42,7 @@
   ],
   "scripts": {
     "build": "bun build src/index.ts --outdir dist --target node --format esm && tsc -p tsconfig.build.json",
+    "prepublishOnly": "bun run typecheck && bun test && bun run build",
     "test": "bun test",
     "typecheck": "tsc --noEmit"
   },

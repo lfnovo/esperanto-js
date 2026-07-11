@@ -4,7 +4,7 @@
 
 DeepSeek provides powerful language models with a focus on reasoning, coding, and general-purpose tasks. Their models offer competitive performance at attractive pricing, making them a strong choice for production applications.
 
-In esperanto-js, DeepSeek is implemented as a **built-in OpenAI-compatible profile** — use it directly as a provider name with `AIFactory.createLanguage`.
+In @lfnovo/esperanto, DeepSeek is implemented as a **built-in OpenAI-compatible profile** — use it directly as a provider name with `AIFactory.createLanguage`.
 
 **Supported Capabilities:**
 
@@ -43,7 +43,7 @@ DEEPSEEK_API_KEY="sk-..."
 ## Quick Start
 
 ```typescript
-import { AIFactory } from "esperanto-js";
+import { AIFactory } from "@lfnovo/esperanto";
 
 // Create DeepSeek model
 const model = AIFactory.createLanguage("deepseek", "deepseek-chat");
@@ -54,7 +54,7 @@ const response = await model.chatComplete(messages);
 console.log(response.choices[0].message.content);
 ```
 
-> **Note:** All model methods in esperanto-js are async — there is no sync/async split like in the Python library. DeepSeek is one of the built-in OpenAI-compatible profiles (alongside `xai`, `dashscope`, and `minimax`) — see the [OpenAI-Compatible Provider](./openai-compatible.md) for how profiles work.
+> **Note:** All model methods in @lfnovo/esperanto are async — there is no sync/async split like in the Python library. DeepSeek is one of the built-in OpenAI-compatible profiles (alongside `xai`, `dashscope`, and `minimax`) — see the [OpenAI-Compatible Provider](./openai-compatible.md) for how profiles work.
 
 ## Capabilities
 
@@ -70,7 +70,7 @@ console.log(response.choices[0].message.content);
 **Configuration:**
 
 ```typescript
-import { AIFactory } from "esperanto-js";
+import { AIFactory } from "@lfnovo/esperanto";
 
 const model = AIFactory.createLanguage("deepseek", "deepseek-chat", {
   temperature: 0.7,             // Randomness (0.0 - 2.0)
@@ -84,7 +84,7 @@ const model = AIFactory.createLanguage("deepseek", "deepseek-chat", {
 **Example - Basic Chat:**
 
 ```typescript
-import { AIFactory } from "esperanto-js";
+import { AIFactory } from "@lfnovo/esperanto";
 
 // Create DeepSeek model
 const model = AIFactory.createLanguage("deepseek", "deepseek-chat");

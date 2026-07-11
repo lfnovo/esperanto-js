@@ -81,7 +81,7 @@ AZURE_OPENAI_API_VERSION="2024-10-21"
 ### Via Factory (Recommended)
 
 ```typescript
-import { AIFactory } from "esperanto-js";
+import { AIFactory } from "@lfnovo/esperanto";
 
 // Language model (using deployment name)
 const model = AIFactory.createLanguage("azure", "your-gpt4-deployment");
@@ -104,7 +104,7 @@ import {
   AzureEmbeddingModel,
   AzureSpeechToTextModel,
   AzureTextToSpeechModel,
-} from "esperanto-js";
+} from "@lfnovo/esperanto";
 
 // Language model
 const llm = new AzureLanguageModel("your-deployment-name", {
@@ -149,7 +149,7 @@ Same models as OpenAI, deployed through Azure:
 **Configuration:**
 
 ```typescript
-import { AIFactory } from "esperanto-js";
+import { AIFactory } from "@lfnovo/esperanto";
 
 const model = AIFactory.createLanguage(
   "azure",
@@ -169,7 +169,7 @@ const model = AIFactory.createLanguage(
 **Example - Basic Chat:**
 
 ```typescript
-import { AIFactory } from "esperanto-js";
+import { AIFactory } from "@lfnovo/esperanto";
 
 // Create model using environment variables
 const model = AIFactory.createLanguage("azure", "my-gpt4-deployment");
@@ -219,7 +219,7 @@ Same as OpenAI, deployed through Azure:
 **Configuration:**
 
 ```typescript
-import { AIFactory, EmbeddingTaskType } from "esperanto-js";
+import { AIFactory, EmbeddingTaskType } from "@lfnovo/esperanto";
 
 const model = AIFactory.createEmbedding("azure", "your-embedding-deployment", {
   taskType: EmbeddingTaskType.RETRIEVAL_QUERY,  // Task optimization
@@ -233,7 +233,7 @@ const model = AIFactory.createEmbedding("azure", "your-embedding-deployment", {
 **Example - Basic Embeddings:**
 
 ```typescript
-import { AIFactory } from "esperanto-js";
+import { AIFactory } from "@lfnovo/esperanto";
 
 // Create embedding model
 const embedder = AIFactory.createEmbedding("azure", "my-embedding-deployment");
@@ -251,7 +251,7 @@ embeddings.forEach((embedding, i) => {
 **Example - Task-Optimized:**
 
 ```typescript
-import { AIFactory, EmbeddingTaskType } from "esperanto-js";
+import { AIFactory, EmbeddingTaskType } from "@lfnovo/esperanto";
 
 // Query embeddings
 const queryModel = AIFactory.createEmbedding("azure", "my-embedding-deployment", {
@@ -275,7 +275,7 @@ const docEmb = await documentModel.embed(["document 1", "document 2"]);
 **Configuration:**
 
 ```typescript
-import { AIFactory } from "esperanto-js";
+import { AIFactory } from "@lfnovo/esperanto";
 
 const transcriber = AIFactory.createSpeechToText("azure", "your-whisper-deployment", {
   timeout: 300,  // 5 minutes for large files
@@ -288,7 +288,7 @@ const transcriber = AIFactory.createSpeechToText("azure", "your-whisper-deployme
 **Example - Basic Transcription:**
 
 ```typescript
-import { AIFactory } from "esperanto-js";
+import { AIFactory } from "@lfnovo/esperanto";
 
 // Create speech-to-text model
 const model = AIFactory.createSpeechToText("azure", "my-whisper-deployment");
@@ -360,7 +360,7 @@ Same as OpenAI:
 **Configuration:**
 
 ```typescript
-import { AIFactory } from "esperanto-js";
+import { AIFactory } from "@lfnovo/esperanto";
 
 const speaker = AIFactory.createTextToSpeech("azure", "your-tts-deployment", {
   timeout: 300,
@@ -373,7 +373,7 @@ const speaker = AIFactory.createTextToSpeech("azure", "your-tts-deployment", {
 **Example - Basic Speech Generation:**
 
 ```typescript
-import { AIFactory } from "esperanto-js";
+import { AIFactory } from "@lfnovo/esperanto";
 
 // Create text-to-speech model
 const model = AIFactory.createTextToSpeech("azure", "my-tts-deployment");

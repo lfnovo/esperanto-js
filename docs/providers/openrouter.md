@@ -45,7 +45,7 @@ OPENROUTER_BASE_URL="https://openrouter.ai/api/v1"
 ## Quick Start
 
 ```typescript
-import { AIFactory } from "esperanto-js";
+import { AIFactory } from "@lfnovo/esperanto";
 
 // Create OpenRouter model
 // You can use any model available on OpenRouter
@@ -57,7 +57,7 @@ const response = await model.chatComplete(messages);
 console.log(response.choices[0].message.content);
 ```
 
-> **Note:** All model methods in esperanto-js are async — there is no sync/async split like in the Python library.
+> **Note:** All model methods in @lfnovo/esperanto are async — there is no sync/async split like in the Python library.
 
 ## Capabilities
 
@@ -99,7 +99,7 @@ OpenRouter provides access to 100+ models. Here are some popular choices:
 **Configuration:**
 
 ```typescript
-import { AIFactory } from "esperanto-js";
+import { AIFactory } from "@lfnovo/esperanto";
 
 const model = AIFactory.createLanguage("openrouter", "anthropic/claude-3.5-sonnet", {
   temperature: 0.7,             // Randomness (0.0 - 2.0)
@@ -113,7 +113,7 @@ const model = AIFactory.createLanguage("openrouter", "anthropic/claude-3.5-sonne
 **Example - Basic Chat:**
 
 ```typescript
-import { AIFactory } from "esperanto-js";
+import { AIFactory } from "@lfnovo/esperanto";
 
 // Create OpenRouter model
 const model = AIFactory.createLanguage("openrouter", "anthropic/claude-3.5-sonnet");
@@ -241,7 +241,7 @@ const focusedModel = AIFactory.createLanguage("openrouter", "anthropic/claude-3.
 OpenRouter also routes embedding models through the same API:
 
 ```typescript
-import { AIFactory } from "esperanto-js";
+import { AIFactory } from "@lfnovo/esperanto";
 
 const embedder = AIFactory.createEmbedding("openrouter", "openai/text-embedding-3-small");
 
@@ -257,7 +257,7 @@ console.log(`${embeddings.length} embeddings, ${embeddings[0].length} dimensions
 Browse available models at https://openrouter.ai/models or discover them through Esperanto:
 
 ```typescript
-import { AIFactory } from "esperanto-js";
+import { AIFactory } from "@lfnovo/esperanto";
 
 const models = await AIFactory.getProviderModels("openrouter");
 for (const model of models.slice(0, 10)) { // Show first 10

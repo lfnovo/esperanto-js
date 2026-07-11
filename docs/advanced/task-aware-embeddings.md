@@ -30,7 +30,7 @@ The issue is that queries and documents have different semantic patterns. Querie
 Task-aware embeddings optimize the model for specific purposes:
 
 ```typescript
-import { AIFactory, EmbeddingTaskType } from "esperanto-js";
+import { AIFactory, EmbeddingTaskType } from "@lfnovo/esperanto";
 
 // Specialized models for different purposes
 const queryModel = AIFactory.createEmbedding("jina", "jina-embeddings-v3", {
@@ -212,7 +212,7 @@ const model = AIFactory.createEmbedding("openai", "text-embedding-3-small", {
 Here's a complete example of using task-aware embeddings in a RAG system:
 
 ```typescript
-import { AIFactory, EmbeddingTaskType } from "esperanto-js";
+import { AIFactory, EmbeddingTaskType } from "@lfnovo/esperanto";
 
 // Step 1: Create specialized models
 const queryModel = AIFactory.createEmbedding("jina", "jina-embeddings-v3", {
@@ -386,7 +386,7 @@ Related config keys: `taskType`, `lateChunking`, `outputDimensions`, and `trunca
 Measure the impact of task-aware embeddings:
 
 ```typescript
-import { AIFactory, EmbeddingTaskType } from "esperanto-js";
+import { AIFactory, EmbeddingTaskType } from "@lfnovo/esperanto";
 
 function cosineSimilarity(a: number[], b: number[]) {
   let dot = 0;

@@ -45,7 +45,7 @@ ANTHROPIC_API_KEY="sk-ant-..."
 ### Via Factory (Recommended)
 
 ```typescript
-import { AIFactory } from "esperanto-js";
+import { AIFactory } from "@lfnovo/esperanto";
 
 // Create Claude model
 const model = AIFactory.createLanguage("anthropic", "claude-3-5-sonnet-20241022");
@@ -59,7 +59,7 @@ console.log(response.choices[0].message.content);
 ### Direct Instantiation
 
 ```typescript
-import { AnthropicLanguageModel } from "esperanto-js";
+import { AnthropicLanguageModel } from "@lfnovo/esperanto";
 
 // Create model instance
 const model = new AnthropicLanguageModel("claude-3-5-sonnet-20241022", {
@@ -91,7 +91,7 @@ console.log(response.choices[0].message.content);
 **Configuration:**
 
 ```typescript
-import { AIFactory } from "esperanto-js";
+import { AIFactory } from "@lfnovo/esperanto";
 
 const model = AIFactory.createLanguage("anthropic", "claude-3-5-sonnet-20241022", {
   temperature: 0.7,              // Randomness (0.0 - 1.0)
@@ -105,7 +105,7 @@ const model = AIFactory.createLanguage("anthropic", "claude-3-5-sonnet-20241022"
 **Example - Basic Chat:**
 
 ```typescript
-import { AIFactory } from "esperanto-js";
+import { AIFactory } from "@lfnovo/esperanto";
 
 // Create Claude model
 const model = AIFactory.createLanguage("anthropic", "claude-3-5-sonnet-20241022");

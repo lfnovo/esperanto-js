@@ -41,10 +41,10 @@ XAI_API_KEY="xai-..."
 
 ## Quick Start
 
-All model methods in esperanto-js are async — there is no separate sync/async API.
+All model methods in @lfnovo/esperanto are async — there is no separate sync/async API.
 
 ```typescript
-import { AIFactory } from "esperanto-js";
+import { AIFactory } from "@lfnovo/esperanto";
 
 // Create Grok model
 const model = AIFactory.createLanguage("xai", "grok-beta");
@@ -71,7 +71,7 @@ console.log(response.choices[0].message.content);
 **Configuration:**
 
 ```typescript
-import { AIFactory } from "esperanto-js";
+import { AIFactory } from "@lfnovo/esperanto";
 
 const model = AIFactory.createLanguage("xai", "grok-beta", {
   temperature: 0.7,  // Randomness (0.0 - 2.0)
@@ -84,7 +84,7 @@ const model = AIFactory.createLanguage("xai", "grok-beta", {
 **Example - Basic Chat:**
 
 ```typescript
-import { AIFactory } from "esperanto-js";
+import { AIFactory } from "@lfnovo/esperanto";
 
 // Create Grok model
 const model = AIFactory.createLanguage("xai", "grok-beta");
@@ -214,7 +214,7 @@ console.log(response.choices[0].message.content);
 **Example - Basic TTS:**
 
 ```typescript
-import { AIFactory } from "esperanto-js";
+import { AIFactory } from "@lfnovo/esperanto";
 
 const tts = AIFactory.createTextToSpeech("xai");
 

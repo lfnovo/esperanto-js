@@ -41,7 +41,7 @@ MISTRAL_API_KEY="..."
 ## Quick Start
 
 ```typescript
-import { AIFactory } from "esperanto-js";
+import { AIFactory } from "@lfnovo/esperanto";
 
 // Language model
 const model = AIFactory.createLanguage("mistral", "mistral-large-latest");
@@ -50,7 +50,7 @@ const model = AIFactory.createLanguage("mistral", "mistral-large-latest");
 const embedder = AIFactory.createEmbedding("mistral", "mistral-embed");
 ```
 
-> **Note:** All model methods in esperanto-js are async — there is no sync/async split like in the Python library.
+> **Note:** All model methods in @lfnovo/esperanto are async — there is no sync/async split like in the Python library.
 
 ## Capabilities
 
@@ -69,7 +69,7 @@ const embedder = AIFactory.createEmbedding("mistral", "mistral-embed");
 **Configuration:**
 
 ```typescript
-import { AIFactory } from "esperanto-js";
+import { AIFactory } from "@lfnovo/esperanto";
 
 const model = AIFactory.createLanguage("mistral", "mistral-large-latest", {
   temperature: 0.7,             // Randomness (0.0 - 1.0)
@@ -83,7 +83,7 @@ const model = AIFactory.createLanguage("mistral", "mistral-large-latest", {
 **Example - Basic Chat:**
 
 ```typescript
-import { AIFactory } from "esperanto-js";
+import { AIFactory } from "@lfnovo/esperanto";
 
 // Create Mistral model
 const model = AIFactory.createLanguage("mistral", "mistral-large-latest");
@@ -191,7 +191,7 @@ console.log(response.choices[0].message.content);
 **Configuration:**
 
 ```typescript
-import { AIFactory } from "esperanto-js";
+import { AIFactory } from "@lfnovo/esperanto";
 
 const embedder = AIFactory.createEmbedding("mistral", "mistral-embed", {
   timeout: 60, // Request timeout in seconds
@@ -201,7 +201,7 @@ const embedder = AIFactory.createEmbedding("mistral", "mistral-embed", {
 **Example - Basic Embeddings:**
 
 ```typescript
-import { AIFactory } from "esperanto-js";
+import { AIFactory } from "@lfnovo/esperanto";
 
 // Create embedding model
 const embedder = AIFactory.createEmbedding("mistral", "mistral-embed");

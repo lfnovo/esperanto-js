@@ -41,10 +41,10 @@ DASHSCOPE_BASE_URL="https://dashscope-intl.aliyuncs.com/compatible-mode/v1"
 
 ## Quick Start
 
-All model methods in esperanto-js are async — there is no separate sync/async API.
+All model methods in @lfnovo/esperanto are async — there is no separate sync/async API.
 
 ```typescript
-import { AIFactory } from "esperanto-js";
+import { AIFactory } from "@lfnovo/esperanto";
 
 // Create DashScope model
 const model = AIFactory.createLanguage("dashscope", "qwen-plus");
@@ -87,7 +87,7 @@ const model = AIFactory.createLanguage("dashscope", "qwen-plus", {
 ### Tool Calling
 
 ```typescript
-import type { Tool } from "esperanto-js";
+import type { Tool } from "@lfnovo/esperanto";
 
 const tools: Tool[] = [
   {

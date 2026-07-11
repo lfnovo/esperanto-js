@@ -7,9 +7,9 @@ Get started with Esperanto in 5 minutes! This guide walks you through installati
 Install Esperanto with your package manager of choice:
 
 ```bash
-bun add esperanto-js
+bun add @lfnovo/esperanto
 # or
-npm install esperanto-js
+npm install @lfnovo/esperanto
 ```
 
 That's it — Esperanto has **zero runtime dependencies**. There are no optional extras to install; every provider works over plain `fetch`. It runs on Bun >= 1.0 and Node >= 18 (ESM only).
@@ -42,7 +42,7 @@ Bun loads `.env` automatically; on Node run your script with `node --env-file=.e
 All Esperanto model methods are async — there is no separate sync API. Top-level `await` works out of the box on Bun and Node ESM.
 
 ```typescript
-import { AIFactory } from "esperanto-js";
+import { AIFactory } from "@lfnovo/esperanto";
 
 // Create a language model
 const model = AIFactory.createLanguage("openai", "gpt-4");
@@ -71,7 +71,7 @@ Esperanto is an international auxiliary language created in the late 19th centur
 Convert text to vectors for semantic search:
 
 ```typescript
-import { AIFactory } from "esperanto-js";
+import { AIFactory } from "@lfnovo/esperanto";
 
 // Create an embedding model
 const embedder = AIFactory.createEmbedding("openai", "text-embedding-3-small");
@@ -93,7 +93,7 @@ console.log(`Vector dimension: ${vectors[0].length}`);
 Transcribe audio files:
 
 ```typescript
-import { AIFactory } from "esperanto-js";
+import { AIFactory } from "@lfnovo/esperanto";
 
 // Create a transcriber
 const transcriber = AIFactory.createSpeechToText("openai", "whisper-1");
@@ -108,7 +108,7 @@ console.log(transcript.text);
 Generate natural-sounding audio:
 
 ```typescript
-import { AIFactory } from "esperanto-js";
+import { AIFactory } from "@lfnovo/esperanto";
 
 // Create a TTS model
 const speaker = AIFactory.createTextToSpeech("openai", "tts-1");
@@ -126,7 +126,7 @@ await speaker.generateSpeech(
 Improve search relevance:
 
 ```typescript
-import { AIFactory } from "esperanto-js";
+import { AIFactory } from "@lfnovo/esperanto";
 
 // Create a reranker
 const reranker = AIFactory.createReranker("jina", "jina-reranker-v2-base-multilingual");
@@ -221,7 +221,7 @@ const response = await model.chatComplete(messages, { temperature: 0.9 }); // Mo
 All methods are async, so running requests concurrently is just `Promise.all`:
 
 ```typescript
-import { AIFactory } from "esperanto-js";
+import { AIFactory } from "@lfnovo/esperanto";
 
 const model = AIFactory.createLanguage("openai", "gpt-4");
 
@@ -239,7 +239,7 @@ console.log(joke.content);
 Use multiple AI capabilities together:
 
 ```typescript
-import { AIFactory } from "esperanto-js";
+import { AIFactory } from "@lfnovo/esperanto";
 
 // Create models for different capabilities
 const llm = AIFactory.createLanguage("openai", "gpt-4");
@@ -267,7 +267,7 @@ console.log("Saved audio to explanation.mp3");
 Use local models for privacy and zero API costs:
 
 ```typescript
-import { AIFactory } from "esperanto-js";
+import { AIFactory } from "@lfnovo/esperanto";
 
 // Local LLM with Ollama (requires ollama installed)
 const llm = AIFactory.createLanguage("ollama", "llama3.2");
@@ -286,7 +286,7 @@ Any OpenAI-compatible local server (LM Studio, vLLM, LocalAI, ...) also works vi
 Complete RAG in 20 lines:
 
 ```typescript
-import { AIFactory } from "esperanto-js";
+import { AIFactory } from "@lfnovo/esperanto";
 
 // Setup models
 const embedder = AIFactory.createEmbedding("openai", "text-embedding-3-small");
@@ -326,7 +326,7 @@ console.log(answer.content);
 Always handle potential errors:
 
 ```typescript
-import { AIFactory } from "esperanto-js";
+import { AIFactory } from "@lfnovo/esperanto";
 
 try {
   const model = AIFactory.createLanguage("openai", "gpt-4");

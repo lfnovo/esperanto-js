@@ -16,7 +16,7 @@ Language Models are the core text generation capability in Esperanto. They proce
 ### Creating a Language Model
 
 ```typescript
-import { AIFactory } from "esperanto-js";
+import { AIFactory } from "@lfnovo/esperanto";
 
 // Using the factory (recommended)
 const model = AIFactory.createLanguage(
@@ -180,7 +180,7 @@ const response = await model.chatComplete(messages);
 ### Basic Chat Completion
 
 ```typescript
-import { AIFactory } from "esperanto-js";
+import { AIFactory } from "@lfnovo/esperanto";
 
 const model = AIFactory.createLanguage("openai", "gpt-4");
 
@@ -265,7 +265,7 @@ if (msg.thinking) {
 ### Tool Calling
 
 ```typescript
-import { AIFactory, type Tool } from "esperanto-js";
+import { AIFactory, type Tool } from "@lfnovo/esperanto";
 
 // Define a tool
 const tools: Tool[] = [

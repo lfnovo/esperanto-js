@@ -24,7 +24,7 @@ node --env-file=.env app.js
 
 ```typescript
 // No loader code needed - the runtime provides the variables
-import { AIFactory } from "esperanto-js";
+import { AIFactory } from "@lfnovo/esperanto";
 const model = AIFactory.createLanguage("openai", "gpt-4");
 ```
 
@@ -515,7 +515,7 @@ const model = AIFactory.createLanguage("openai", "gpt-4", {
 ### Embeddings
 
 ```typescript
-import { EmbeddingTaskType } from "esperanto-js";
+import { EmbeddingTaskType } from "@lfnovo/esperanto";
 
 const embedder = AIFactory.createEmbedding("openai", "text-embedding-3-small", {
   // Performance
@@ -667,7 +667,7 @@ const speaker = AIFactory.createTextToSpeech("elevenlabs", "eleven_multilingual_
 ### Error Handling
 
 ```typescript
-import { AIFactory } from "esperanto-js";
+import { AIFactory } from "@lfnovo/esperanto";
 
 try {
   const model = AIFactory.createLanguage("openai", "gpt-4");

@@ -52,7 +52,7 @@ OLLAMA_BASE_URL="http://localhost:11434"
 ## Quick Start
 
 ```typescript
-import { AIFactory } from "esperanto-js";
+import { AIFactory } from "@lfnovo/esperanto";
 
 // Language model
 const model = AIFactory.createLanguage("ollama", "llama3.1");
@@ -61,7 +61,7 @@ const model = AIFactory.createLanguage("ollama", "llama3.1");
 const embedder = AIFactory.createEmbedding("ollama", "nomic-embed-text");
 ```
 
-> **Note:** All model methods in esperanto-js are async — there is no sync/async split like in the Python library.
+> **Note:** All model methods in @lfnovo/esperanto are async — there is no sync/async split like in the Python library.
 
 ## Capabilities
 
@@ -81,7 +81,7 @@ const embedder = AIFactory.createEmbedding("ollama", "nomic-embed-text");
 **Configuration:**
 
 ```typescript
-import { AIFactory } from "esperanto-js";
+import { AIFactory } from "@lfnovo/esperanto";
 
 const model = AIFactory.createLanguage("ollama", "llama3.1", {
   baseUrl: "http://localhost:11434", // Custom endpoint
@@ -142,7 +142,7 @@ const pinnedModel = AIFactory.createLanguage("ollama", "llama3.1", {
 **Example - Basic Chat:**
 
 ```typescript
-import { AIFactory } from "esperanto-js";
+import { AIFactory } from "@lfnovo/esperanto";
 
 // Create Ollama model
 const model = AIFactory.createLanguage("ollama", "llama3.1");
@@ -213,7 +213,7 @@ ollama pull all-minilm           # Small, fast
 **Configuration:**
 
 ```typescript
-import { AIFactory, EmbeddingTaskType } from "esperanto-js";
+import { AIFactory, EmbeddingTaskType } from "@lfnovo/esperanto";
 
 const embedder = AIFactory.createEmbedding("ollama", "nomic-embed-text", {
   baseUrl: "http://localhost:11434",                // Custom endpoint
@@ -224,7 +224,7 @@ const embedder = AIFactory.createEmbedding("ollama", "nomic-embed-text", {
 **Example - Basic Embeddings:**
 
 ```typescript
-import { AIFactory } from "esperanto-js";
+import { AIFactory } from "@lfnovo/esperanto";
 
 // Create embedding model
 const embedder = AIFactory.createEmbedding("ollama", "nomic-embed-text");
@@ -242,7 +242,7 @@ embeddings.forEach((embedding, i) => {
 **Example - Task-Optimized Embeddings:**
 
 ```typescript
-import { AIFactory, EmbeddingTaskType } from "esperanto-js";
+import { AIFactory, EmbeddingTaskType } from "@lfnovo/esperanto";
 
 // Optimize for queries
 const queryModel = AIFactory.createEmbedding("ollama", "nomic-embed-text", {

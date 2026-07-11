@@ -41,7 +41,7 @@ PERPLEXITY_API_KEY="pplx-..."
 ## Quick Start
 
 ```typescript
-import { AIFactory } from "esperanto-js";
+import { AIFactory } from "@lfnovo/esperanto";
 
 // Create Perplexity model
 const model = AIFactory.createLanguage("perplexity", "llama-3.1-sonar-large-128k-online");
@@ -52,7 +52,7 @@ const response = await model.chatComplete(messages);
 console.log(response.choices[0].message.content);
 ```
 
-> **Note:** All model methods in esperanto-js are async — there is no sync/async split like in the Python library.
+> **Note:** All model methods in @lfnovo/esperanto are async — there is no sync/async split like in the Python library.
 
 ## Capabilities
 
@@ -69,7 +69,7 @@ console.log(response.choices[0].message.content);
 **Configuration:**
 
 ```typescript
-import { AIFactory } from "esperanto-js";
+import { AIFactory } from "@lfnovo/esperanto";
 
 const model = AIFactory.createLanguage("perplexity", "llama-3.1-sonar-large-128k-online", {
   temperature: 0.7,                       // Randomness (0.0 - 1.0)
@@ -85,7 +85,7 @@ const model = AIFactory.createLanguage("perplexity", "llama-3.1-sonar-large-128k
 **Example - Basic Web Search:**
 
 ```typescript
-import { AIFactory } from "esperanto-js";
+import { AIFactory } from "@lfnovo/esperanto";
 
 // Create Perplexity model with web search
 const model = AIFactory.createLanguage("perplexity", "llama-3.1-sonar-large-128k-online");

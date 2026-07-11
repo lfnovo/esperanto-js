@@ -41,10 +41,10 @@ JINA_API_KEY="jina_..."
 
 ## Quick Start
 
-All model methods in esperanto-js are async — there is no separate sync/async API.
+All model methods in @lfnovo/esperanto are async — there is no separate sync/async API.
 
 ```typescript
-import { AIFactory } from "esperanto-js";
+import { AIFactory } from "@lfnovo/esperanto";
 
 // Embedding model
 const embedder = AIFactory.createEmbedding("jina", "jina-embeddings-v3");
@@ -68,7 +68,7 @@ const reranker = AIFactory.createReranker("jina", "jina-reranker-v2-base-multili
 **Configuration:**
 
 ```typescript
-import { AIFactory, EmbeddingTaskType } from "esperanto-js";
+import { AIFactory, EmbeddingTaskType } from "@lfnovo/esperanto";
 
 const model = AIFactory.createEmbedding("jina", "jina-embeddings-v3", {
   taskType: EmbeddingTaskType.RETRIEVAL_DOCUMENT, // Native API support
@@ -82,7 +82,7 @@ const model = AIFactory.createEmbedding("jina", "jina-embeddings-v3", {
 **Example - Basic Embeddings:**
 
 ```typescript
-import { AIFactory } from "esperanto-js";
+import { AIFactory } from "@lfnovo/esperanto";
 
 // Create embedding model
 const model = AIFactory.createEmbedding("jina", "jina-embeddings-v3");
@@ -102,7 +102,7 @@ embeddings.forEach((embedding, i) => {
 Jina has **native API support** for task types - not emulation!
 
 ```typescript
-import { AIFactory, EmbeddingTaskType } from "esperanto-js";
+import { AIFactory, EmbeddingTaskType } from "@lfnovo/esperanto";
 
 // Optimize for search queries (native Jina API)
 const queryModel = AIFactory.createEmbedding("jina", "jina-embeddings-v3", {
@@ -122,7 +122,7 @@ const docEmbeddings = await documentModel.embed(["document 1", "document 2"]);
 **Task Type Mappings (Native Jina API):**
 
 ```typescript
-import { EmbeddingTaskType } from "esperanto-js";
+import { EmbeddingTaskType } from "@lfnovo/esperanto";
 
 // These map directly to Jina API parameters
 EmbeddingTaskType.RETRIEVAL_QUERY;    // → "retrieval.query"
@@ -166,7 +166,7 @@ console.log(embeddings[0].length); // 512 dimensions
 **Example - RAG Pipeline Optimization:**
 
 ```typescript
-import { AIFactory, EmbeddingTaskType } from "esperanto-js";
+import { AIFactory, EmbeddingTaskType } from "@lfnovo/esperanto";
 
 // Create specialized models for RAG
 const queryEmbedder = AIFactory.createEmbedding("jina", "jina-embeddings-v3", {
@@ -237,7 +237,7 @@ const embeddings = await codeModel.embed(codeSnippets);
 **Configuration:**
 
 ```typescript
-import { AIFactory } from "esperanto-js";
+import { AIFactory } from "@lfnovo/esperanto";
 
 const reranker = AIFactory.createReranker("jina", "jina-reranker-v2-base-multilingual", {
   timeout: 30,
@@ -247,7 +247,7 @@ const reranker = AIFactory.createReranker("jina", "jina-reranker-v2-base-multili
 **Example - Basic Reranking:**
 
 ```typescript
-import { AIFactory } from "esperanto-js";
+import { AIFactory } from "@lfnovo/esperanto";
 
 // Create reranker
 const reranker = AIFactory.createReranker("jina", "jina-reranker-v2-base-multilingual");
@@ -311,7 +311,7 @@ const results = await reranker.rerank(query, documents, 3);
 
 ```typescript
 // Complete RAG pipeline with Jina
-import { AIFactory, EmbeddingTaskType } from "esperanto-js";
+import { AIFactory, EmbeddingTaskType } from "@lfnovo/esperanto";
 
 // Step 1: Create embedder
 const embedder = AIFactory.createEmbedding("jina", "jina-embeddings-v3", {
@@ -344,7 +344,7 @@ const finalDocs = reranked.results.map((r) => r.document);
 Jina embeddings have native API support for task types:
 
 ```typescript
-import { AIFactory, EmbeddingTaskType } from "esperanto-js";
+import { AIFactory, EmbeddingTaskType } from "@lfnovo/esperanto";
 
 // All these task types are sent directly to Jina's API
 const taskConfigs: [string, string][] = [
