@@ -1,7 +1,7 @@
 # Esperanto TS 🌐
 
-[![npm version](https://img.shields.io/npm/v/esperanto-js)](https://www.npmjs.com/package/esperanto-js)
-[![npm downloads](https://img.shields.io/npm/dm/esperanto-js)](https://www.npmjs.com/package/esperanto-js)
+[![npm version](https://img.shields.io/npm/v/@lfnovo/esperanto)](https://www.npmjs.com/package/@lfnovo/esperanto)
+[![npm downloads](https://img.shields.io/npm/dm/@lfnovo/esperanto)](https://www.npmjs.com/package/@lfnovo/esperanto)
 [![Bun](https://img.shields.io/badge/bun-%3E%3D1.0-black)](https://bun.sh)
 [![Node](https://img.shields.io/badge/node-%3E%3D18-brightgreen)](https://nodejs.org)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
@@ -92,9 +92,9 @@ Whether you're building a quick prototype or a production application serving mi
 ## Installation 🚀
 
 ```bash
-bun add esperanto-js
+bun add @lfnovo/esperanto
 # or
-npm install esperanto-js
+npm install @lfnovo/esperanto
 ```
 
 That's it — Esperanto has **zero runtime dependencies**. No optional extras, no vendor SDKs. Works on Bun ≥ 1.0 and Node ≥ 18 (ESM).
@@ -135,7 +135,7 @@ You can use Esperanto in two ways: directly with provider-specific classes or th
 The AI Factory provides a convenient way to create model instances and discover available providers:
 
 ```typescript
-import { AIFactory } from "esperanto-js";
+import { AIFactory } from "@lfnovo/esperanto";
 
 // Get available providers for each model type
 const providers = AIFactory.getAvailableProviders();
@@ -173,7 +173,7 @@ const embeddings = await embedder.embed(texts); // number[][] — one vector per
 Esperanto provides a convenient way to discover available models from providers without creating instances:
 
 ```typescript
-import { AIFactory } from "esperanto-js";
+import { AIFactory } from "@lfnovo/esperanto";
 
 // Discover available models from OpenAI
 const models = await AIFactory.getProviderModels("openai", { apiKey: "your-api-key" });
@@ -215,7 +215,7 @@ See [Model Discovery](./docs/advanced/model-discovery.md) for the per-provider d
 Here's a simple example to get you started:
 
 ```typescript
-import { OpenAILanguageModel } from "esperanto-js";
+import { OpenAILanguageModel } from "@lfnovo/esperanto";
 
 // Initialize a provider with structured output
 const model = new OpenAILanguageModel("gpt-4o", {
@@ -240,7 +240,7 @@ All providers in Esperanto return standardized response objects, making it easy 
 ### LLM Responses
 
 ```typescript
-import { AIFactory } from "esperanto-js";
+import { AIFactory } from "@lfnovo/esperanto";
 
 const model = AIFactory.createLanguage("openai", "gpt-4o-mini", {
   structured: { type: "json" },
@@ -282,7 +282,7 @@ msg.cleanedContent;  // '{"answer": 42}'
 ### Embedding Responses
 
 ```typescript
-import { AIFactory } from "esperanto-js";
+import { AIFactory } from "@lfnovo/esperanto";
 
 const model = AIFactory.createEmbedding("openai", "text-embedding-3-small");
 const texts = ["Hello, world!", "Another text"];
@@ -296,7 +296,7 @@ console.log(embeddings[0]);        // Vector for the first text
 ### Reranking Responses
 
 ```typescript
-import { AIFactory } from "esperanto-js";
+import { AIFactory } from "@lfnovo/esperanto";
 
 const reranker = AIFactory.createReranker("jina", "jina-reranker-v2-base-multilingual");
 const query = "What is machine learning?";
@@ -320,7 +320,7 @@ console.log(response.topResult);                 // Shortcut for the best match
 Esperanto supports advanced task-aware embeddings that optimize vector representations for specific use cases. This works across **all embedding providers** through a universal interface:
 
 ```typescript
-import { AIFactory, EmbeddingTaskType } from "esperanto-js";
+import { AIFactory, EmbeddingTaskType } from "@lfnovo/esperanto";
 
 // Task-optimized embeddings work with ANY provider
 const model = AIFactory.createEmbedding("jina", "jina-embeddings-v3", {
@@ -360,7 +360,7 @@ The standardized response objects ensure consistency across different providers,
 ### OpenAI
 
 ```typescript
-import { OpenAILanguageModel } from "esperanto-js";
+import { OpenAILanguageModel } from "@lfnovo/esperanto";
 
 const model = new OpenAILanguageModel("gpt-4o", {
   apiKey: "your-api-key",       // Or set OPENAI_API_KEY env var
@@ -378,7 +378,7 @@ const model = new OpenAILanguageModel("gpt-4o", {
 Use any OpenAI-compatible endpoint (LM Studio, Ollama, vLLM, custom deployments) with the same interface:
 
 ```typescript
-import { AIFactory } from "esperanto-js";
+import { AIFactory } from "@lfnovo/esperanto";
 
 // Using factory config
 const model = AIFactory.createLanguage("openai-compatible", "your-model-name", {
@@ -420,7 +420,7 @@ See the [OpenAI-Compatible provider guide](./docs/providers/openai-compatible.md
 Built-in profiles (`deepseek`, `xai`, `dashscope`, `minimax`) let you use those providers by name. You can register your own:
 
 ```typescript
-import { AIFactory } from "esperanto-js";
+import { AIFactory } from "@lfnovo/esperanto";
 
 AIFactory.registerOpenAICompatibleProfile({
   name: "my-provider",
@@ -437,7 +437,7 @@ const model = AIFactory.createLanguage("my-provider", "my-model");
 Perplexity uses an OpenAI-compatible API but includes additional parameters for controlling search behavior:
 
 ```typescript
-import { PerplexityLanguageModel } from "esperanto-js";
+import { PerplexityLanguageModel } from "@lfnovo/esperanto";
 
 const model = new PerplexityLanguageModel("sonar-pro", {
   apiKey: "your-api-key",       // Or set PERPLEXITY_API_KEY env var
@@ -469,7 +469,7 @@ Esperanto provides flexible timeout configuration across all provider types with
 #### 1. Config Object (Highest Priority)
 
 ```typescript
-import { AIFactory } from "esperanto-js";
+import { AIFactory } from "@lfnovo/esperanto";
 
 // LLM with custom timeout
 const model = AIFactory.createLanguage("openai", "gpt-4o", { timeout: 120 }); // 2 minutes

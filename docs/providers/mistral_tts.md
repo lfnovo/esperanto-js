@@ -41,7 +41,7 @@ MISTRAL_API_KEY="your-api-key"
 ## Quick Start
 
 ```typescript
-import { AIFactory } from "esperanto-js";
+import { AIFactory } from "@lfnovo/esperanto";
 
 const tts = AIFactory.createTextToSpeech("mistral", "voxtral-mini-tts-2603", {
   apiKey: "your-api-key",
@@ -50,7 +50,7 @@ const tts = AIFactory.createTextToSpeech("mistral", "voxtral-mini-tts-2603", {
 const response = await tts.generateSpeech("Hello, world!", "gb_jane_neutral");
 ```
 
-> **Note:** All model methods in esperanto-js are async — `generateSpeech` returns a `Promise<AudioResponse>`.
+> **Note:** All model methods in @lfnovo/esperanto are async — `generateSpeech` returns a `Promise<AudioResponse>`.
 
 ## Available Models
 

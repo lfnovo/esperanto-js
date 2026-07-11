@@ -36,10 +36,10 @@ DEEPGRAM_API_KEY="your-api-key"
 
 ## Quick Start
 
-All model methods in esperanto-js are async — there is no separate sync/async API.
+All model methods in @lfnovo/esperanto are async — there is no separate sync/async API.
 
 ```typescript
-import { AIFactory } from "esperanto-js";
+import { AIFactory } from "@lfnovo/esperanto";
 
 const model = AIFactory.createTextToSpeech("deepgram", "aura-2-thalia-en");
 const response = await model.generateSpeech(
@@ -63,7 +63,7 @@ const response = await model.generateSpeech(
 **Example - Basic Transcription:**
 
 ```typescript
-import { AIFactory } from "esperanto-js";
+import { AIFactory } from "@lfnovo/esperanto";
 
 const model = AIFactory.createSpeechToText("deepgram", "nova-3");
 
@@ -119,7 +119,7 @@ Deepgram TTS accepts up to **2000 characters** per request. Split longer texts i
 
 ## Available Voices
 
-Voices are available as the `DEEPGRAM_VOICES` constant exported from `esperanto-js`, and also via `await model.getAvailableVoices()` on the model instance.
+Voices are available as the `DEEPGRAM_VOICES` constant exported from `@lfnovo/esperanto`, and also via `await model.getAvailableVoices()` on the model instance.
 
 ### Aura-2 English (41 voices)
 

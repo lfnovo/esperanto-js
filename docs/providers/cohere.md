@@ -30,14 +30,14 @@ COHERE_API_KEY="..."
 ## Quick Start
 
 ```typescript
-import { AIFactory } from "esperanto-js";
+import { AIFactory } from "@lfnovo/esperanto";
 
 const llm = AIFactory.createLanguage("cohere", "command-a-03-2025");
 const embedder = AIFactory.createEmbedding("cohere", "embed-v4.0");
 const reranker = AIFactory.createReranker("cohere", "rerank-v4.0-pro");
 ```
 
-> **Note:** All model methods in esperanto-js are async — there is no sync/async split like in the Python library.
+> **Note:** All model methods in @lfnovo/esperanto are async — there is no sync/async split like in the Python library.
 
 ## Language Models
 
@@ -62,7 +62,7 @@ for await (const chunk of llm.chatCompleteStream(messages)) {
 ### Tool Calling
 
 ```typescript
-import type { Tool } from "esperanto-js";
+import type { Tool } from "@lfnovo/esperanto";
 
 const tools: Tool[] = [
   {
@@ -146,7 +146,7 @@ for (const r of result.results) {
 ## Model Discovery
 
 ```typescript
-import { AIFactory } from "esperanto-js";
+import { AIFactory } from "@lfnovo/esperanto";
 
 const models = await AIFactory.getProviderModels("cohere"); // uses COHERE_API_KEY
 for (const m of models) {
@@ -158,5 +158,5 @@ Discovery queries Cohere's live `/v1/models` endpoint and tags each model's type
 
 ## Notes
 
-- No SDK dependency — integration is pure HTTP via `fetch` (esperanto-js has zero runtime dependencies).
+- No SDK dependency — integration is pure HTTP via `fetch` (@lfnovo/esperanto has zero runtime dependencies).
 - Non-float embedding types (`int8`, `binary`, etc.) are out of scope; embeddings default to `float`.

@@ -35,7 +35,7 @@ MISTRAL_API_KEY="your-api-key"
 ## Quick Start
 
 ```typescript
-import { AIFactory } from "esperanto-js";
+import { AIFactory } from "@lfnovo/esperanto";
 
 const transcriber = AIFactory.createSpeechToText("mistral");
 const response = await transcriber.transcribe("audio.mp3");
@@ -43,7 +43,7 @@ console.log(response.text);
 console.log(response.language); // auto-detected by Mistral
 ```
 
-> **Note:** All model methods in esperanto-js are async — `transcribe` returns a `Promise<TranscriptionResponse>`.
+> **Note:** All model methods in @lfnovo/esperanto are async — `transcribe` returns a `Promise<TranscriptionResponse>`.
 
 ## Models
 

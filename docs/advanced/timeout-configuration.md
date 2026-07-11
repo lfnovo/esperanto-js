@@ -27,7 +27,7 @@ Configure timeouts using two methods with a clear priority hierarchy:
 The most explicit and recommended method - set `timeout` in the config object:
 
 ```typescript
-import { AIFactory } from "esperanto-js";
+import { AIFactory } from "@lfnovo/esperanto";
 
 // LLM with custom timeout
 const model = AIFactory.createLanguage("openai", "gpt-4", {
@@ -146,7 +146,7 @@ import {
   validateTimeout,
   DEFAULT_TIMEOUTS,
   TIMEOUT_ENV_VARS,
-} from "esperanto-js";
+} from "@lfnovo/esperanto";
 
 // Resolve the effective timeout for a provider type
 // (config > env var > default)

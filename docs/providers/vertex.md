@@ -52,7 +52,7 @@ VERTEX_LOCATION="us-east5"  # or us-central1, europe-west1, etc.
 ### Via Factory (Recommended)
 
 ```typescript
-import { AIFactory } from "esperanto-js";
+import { AIFactory } from "@lfnovo/esperanto";
 
 // Language model
 const model = AIFactory.createLanguage("vertex", "gemini-1.5-pro");
@@ -71,7 +71,7 @@ import {
   VertexLanguageModel,
   VertexEmbeddingModel,
   VertexTextToSpeechModel,
-} from "esperanto-js";
+} from "@lfnovo/esperanto";
 
 // Language model
 const llm = new VertexLanguageModel("gemini-1.5-pro", {
@@ -106,7 +106,7 @@ const tts = new VertexTextToSpeechModel("standard", {
 **Configuration:**
 
 ```typescript
-import { AIFactory } from "esperanto-js";
+import { AIFactory } from "@lfnovo/esperanto";
 
 const model = AIFactory.createLanguage("vertex", "gemini-1.5-pro", {
   temperature: 0.7,              // Randomness (0.0 - 2.0)
@@ -121,7 +121,7 @@ const model = AIFactory.createLanguage("vertex", "gemini-1.5-pro", {
 **Example - Basic Chat:**
 
 ```typescript
-import { AIFactory } from "esperanto-js";
+import { AIFactory } from "@lfnovo/esperanto";
 
 // Create model
 const model = AIFactory.createLanguage("vertex", "gemini-1.5-pro");
@@ -171,7 +171,7 @@ const response = await model.chatComplete(messages);
 **Configuration:**
 
 ```typescript
-import { AIFactory } from "esperanto-js";
+import { AIFactory } from "@lfnovo/esperanto";
 
 const model = AIFactory.createEmbedding("vertex", "text-embedding-004", {
   vertexProject: "your-project-id",
@@ -183,7 +183,7 @@ const model = AIFactory.createEmbedding("vertex", "text-embedding-004", {
 **Example - Basic Embeddings:**
 
 ```typescript
-import { AIFactory } from "esperanto-js";
+import { AIFactory } from "@lfnovo/esperanto";
 
 // Create embedding model
 const model = AIFactory.createEmbedding("vertex", "text-embedding-004");
@@ -236,7 +236,7 @@ Vertex text-to-speech uses the Cloud Text-to-Speech API with `gcloud` applicatio
 **Configuration:**
 
 ```typescript
-import { AIFactory } from "esperanto-js";
+import { AIFactory } from "@lfnovo/esperanto";
 
 const speaker = AIFactory.createTextToSpeech("vertex", "standard", {
   vertexProject: "your-project-id",
@@ -247,7 +247,7 @@ const speaker = AIFactory.createTextToSpeech("vertex", "standard", {
 **Example - Basic Speech Generation:**
 
 ```typescript
-import { AIFactory } from "esperanto-js";
+import { AIFactory } from "@lfnovo/esperanto";
 
 // Create text-to-speech model
 const model = AIFactory.createTextToSpeech("vertex", "standard");

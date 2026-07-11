@@ -5,7 +5,7 @@
 All Esperanto providers (LLM, Embedding, Reranker, STT, TTS) make their requests through the runtime's global `fetch`. Unlike the Python library — which manages `httpx` client objects that must be closed — there are **no HTTP client objects to create, close, or wrap in context managers** in the TypeScript port.
 
 ```typescript
-import { AIFactory } from "esperanto-js";
+import { AIFactory } from "@lfnovo/esperanto";
 
 // No client lifecycle to manage
 const model = AIFactory.createLanguage("openai", "gpt-4");

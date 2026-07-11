@@ -16,7 +16,7 @@ Speech-to-Text models transcribe audio files into text. They support various aud
 ### Creating a Speech-to-Text Model
 
 ```typescript
-import { AIFactory } from "esperanto-js";
+import { AIFactory } from "@lfnovo/esperanto";
 
 // Basic usage
 const transcriber = AIFactory.createSpeechToText(
@@ -136,7 +136,7 @@ Mistral natively returns segments as well, and exposes per-audio billing on `res
 ### Basic Transcription
 
 ```typescript
-import { AIFactory } from "esperanto-js";
+import { AIFactory } from "@lfnovo/esperanto";
 
 const transcriber = AIFactory.createSpeechToText("openai", "whisper-1");
 
@@ -235,7 +235,7 @@ for (const segment of result.segments ?? []) {
 ### Error Handling
 
 ```typescript
-import { AIFactory } from "esperanto-js";
+import { AIFactory } from "@lfnovo/esperanto";
 
 const transcriber = AIFactory.createSpeechToText("openai", "whisper-1");
 

@@ -16,7 +16,7 @@ Reranking models improve search relevance by re-scoring retrieved documents agai
 ### Creating a Reranker
 
 ```typescript
-import { AIFactory } from "esperanto-js";
+import { AIFactory } from "@lfnovo/esperanto";
 
 // Basic usage
 const reranker = AIFactory.createReranker(
@@ -122,7 +122,7 @@ for (const result of response.results) {
 ### Basic Reranking
 
 ```typescript
-import { AIFactory } from "esperanto-js";
+import { AIFactory } from "@lfnovo/esperanto";
 
 const reranker = AIFactory.createReranker("jina", "jina-reranker-v2-base-multilingual");
 
@@ -146,7 +146,7 @@ response.results.forEach((result, i) => {
 ### RAG Pipeline Integration
 
 ```typescript
-import { AIFactory } from "esperanto-js";
+import { AIFactory } from "@lfnovo/esperanto";
 
 // Step 1: Initial retrieval with embeddings
 const embedder = AIFactory.createEmbedding("openai", "text-embedding-3-small");
@@ -227,7 +227,7 @@ for (const doc of relevantDocs) {
 ### Comparing Providers
 
 ```typescript
-import { AIFactory } from "esperanto-js";
+import { AIFactory } from "@lfnovo/esperanto";
 
 const query = "quantum computing applications";
 const documents = [

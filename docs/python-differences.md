@@ -1,6 +1,6 @@
 # Differences from the Python Library
 
-Esperanto TS (`esperanto-js`) is a faithful port of the Python [esperanto](https://github.com/lfnovo/esperanto) library. The provider surface, configuration hierarchy, environment variables, and response shapes match the Python library — with names converted to camelCase. A few things are intentionally different.
+Esperanto TS (`@lfnovo/esperanto`) is a faithful port of the Python [esperanto](https://github.com/lfnovo/esperanto) library. The provider surface, configuration hierarchy, environment variables, and response shapes match the Python library — with names converted to camelCase. A few things are intentionally different.
 
 ## Naming and Async
 

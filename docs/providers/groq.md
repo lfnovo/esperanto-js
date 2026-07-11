@@ -45,7 +45,7 @@ GROQ_API_KEY="gsk_..."
 ### Via Factory (Recommended)
 
 ```typescript
-import { AIFactory } from "esperanto-js";
+import { AIFactory } from "@lfnovo/esperanto";
 
 // Language model
 const model = AIFactory.createLanguage("groq", "mixtral-8x7b-32768");
@@ -57,7 +57,7 @@ const transcriber = AIFactory.createSpeechToText("groq", "whisper-large-v3");
 ### Direct Instantiation
 
 ```typescript
-import { GroqLanguageModel, GroqSpeechToTextModel } from "esperanto-js";
+import { GroqLanguageModel, GroqSpeechToTextModel } from "@lfnovo/esperanto";
 
 // Language model
 const llm = new GroqLanguageModel("mixtral-8x7b-32768", { apiKey: "your-api-key" });
@@ -86,7 +86,7 @@ const stt = new GroqSpeechToTextModel("whisper-large-v3", { apiKey: "your-api-ke
 **Configuration:**
 
 ```typescript
-import { AIFactory } from "esperanto-js";
+import { AIFactory } from "@lfnovo/esperanto";
 
 const model = AIFactory.createLanguage("groq", "mixtral-8x7b-32768", {
   temperature: 0.7,              // Randomness (0.0 - 2.0)
@@ -100,7 +100,7 @@ const model = AIFactory.createLanguage("groq", "mixtral-8x7b-32768", {
 **Example - Basic Chat:**
 
 ```typescript
-import { AIFactory } from "esperanto-js";
+import { AIFactory } from "@lfnovo/esperanto";
 
 // Create model
 const model = AIFactory.createLanguage("groq", "mixtral-8x7b-32768");
@@ -181,7 +181,7 @@ const response = await model.chatComplete(messages);
 **Configuration:**
 
 ```typescript
-import { AIFactory } from "esperanto-js";
+import { AIFactory } from "@lfnovo/esperanto";
 
 const transcriber = AIFactory.createSpeechToText("groq", "whisper-large-v3", {
   timeout: 300,  // 5 minutes for large files
@@ -192,7 +192,7 @@ const transcriber = AIFactory.createSpeechToText("groq", "whisper-large-v3", {
 
 ```typescript
 import { readFile } from "node:fs/promises";
-import { AIFactory } from "esperanto-js";
+import { AIFactory } from "@lfnovo/esperanto";
 
 // Create speech-to-text model
 const model = AIFactory.createSpeechToText("groq", "whisper-large-v3");
@@ -253,7 +253,7 @@ if (response.segments) {
 
 ```typescript
 import { writeFile } from "node:fs/promises";
-import { AIFactory } from "esperanto-js";
+import { AIFactory } from "@lfnovo/esperanto";
 
 const model = AIFactory.createSpeechToText("groq", "whisper-large-v3-turbo");
 

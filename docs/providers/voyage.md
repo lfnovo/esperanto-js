@@ -41,10 +41,10 @@ VOYAGE_API_KEY="pa-..."
 
 ## Quick Start
 
-All model methods in esperanto-js are async — there is no separate sync/async API.
+All model methods in @lfnovo/esperanto are async — there is no separate sync/async API.
 
 ```typescript
-import { AIFactory } from "esperanto-js";
+import { AIFactory } from "@lfnovo/esperanto";
 
 // Embedding model
 const embedder = AIFactory.createEmbedding("voyage", "voyage-3");
@@ -69,7 +69,7 @@ const reranker = AIFactory.createReranker("voyage", "rerank-2");
 **Configuration:**
 
 ```typescript
-import { AIFactory } from "esperanto-js";
+import { AIFactory } from "@lfnovo/esperanto";
 
 const model = AIFactory.createEmbedding("voyage", "voyage-3", {
   timeout: 60,
@@ -79,7 +79,7 @@ const model = AIFactory.createEmbedding("voyage", "voyage-3", {
 **Example - Basic Embeddings:**
 
 ```typescript
-import { AIFactory } from "esperanto-js";
+import { AIFactory } from "@lfnovo/esperanto";
 
 // Create embedding model
 const model = AIFactory.createEmbedding("voyage", "voyage-3");
@@ -198,7 +198,7 @@ console.log(`Processed ${embeddings.length} embeddings`);
 **Configuration:**
 
 ```typescript
-import { AIFactory } from "esperanto-js";
+import { AIFactory } from "@lfnovo/esperanto";
 
 const reranker = AIFactory.createReranker("voyage", "rerank-2", {
   timeout: 30,
@@ -208,7 +208,7 @@ const reranker = AIFactory.createReranker("voyage", "rerank-2", {
 **Example - Basic Reranking:**
 
 ```typescript
-import { AIFactory } from "esperanto-js";
+import { AIFactory } from "@lfnovo/esperanto";
 
 // Create reranker
 const reranker = AIFactory.createReranker("voyage", "rerank-2");
@@ -259,7 +259,7 @@ for (const result of results.results) {
 
 ```typescript
 // Complete RAG pipeline with Voyage
-import { AIFactory } from "esperanto-js";
+import { AIFactory } from "@lfnovo/esperanto";
 
 // Step 1: Create embedder
 const embedder = AIFactory.createEmbedding("voyage", "voyage-3");

@@ -80,7 +80,7 @@ This allows you to use different OpenAI-compatible endpoints for different AI ca
 If you frequently use an OpenAI-compatible endpoint, you can register it as a named provider profile instead of specifying `baseUrl` every time:
 
 ```typescript
-import { AIFactory } from "esperanto-js";
+import { AIFactory } from "@lfnovo/esperanto";
 
 // Register your endpoint once
 AIFactory.registerOpenAICompatibleProfile({
@@ -99,10 +99,10 @@ Several OpenAI-compatible providers are already registered as built-in profiles:
 
 ## Quick Start
 
-All model methods in esperanto-js are async — there is no separate sync/async API.
+All model methods in @lfnovo/esperanto are async — there is no separate sync/async API.
 
 ```typescript
-import { AIFactory } from "esperanto-js";
+import { AIFactory } from "@lfnovo/esperanto";
 
 // Language model
 const model = AIFactory.createLanguage("openai-compatible", "your-model-name", {
@@ -140,7 +140,7 @@ const speaker = AIFactory.createTextToSpeech("openai-compatible", "piper-tts", {
 **Configuration:**
 
 ```typescript
-import { AIFactory } from "esperanto-js";
+import { AIFactory } from "@lfnovo/esperanto";
 
 const model = AIFactory.createLanguage(
   "openai-compatible",
@@ -157,7 +157,7 @@ const model = AIFactory.createLanguage(
 **Example - LM Studio:**
 
 ```typescript
-import { AIFactory } from "esperanto-js";
+import { AIFactory } from "@lfnovo/esperanto";
 
 // Connect to LM Studio running locally
 const model = AIFactory.createLanguage(
@@ -235,7 +235,7 @@ const response = await model.chatComplete(messages);
 **Configuration:**
 
 ```typescript
-import { AIFactory, EmbeddingTaskType } from "esperanto-js";
+import { AIFactory, EmbeddingTaskType } from "@lfnovo/esperanto";
 
 const embedder = AIFactory.createEmbedding("openai-compatible", "nomic-embed-text", {
   baseUrl: "http://localhost:1234/v1",
@@ -248,7 +248,7 @@ const embedder = AIFactory.createEmbedding("openai-compatible", "nomic-embed-tex
 **Example - Basic Embeddings:**
 
 ```typescript
-import { AIFactory } from "esperanto-js";
+import { AIFactory } from "@lfnovo/esperanto";
 
 // Create embedding model
 const embedder = AIFactory.createEmbedding("openai-compatible", "nomic-embed-text", {
@@ -282,7 +282,7 @@ const embeddings = await embedder.embed(largeBatch);
 **Example - Task-Optimized:**
 
 ```typescript
-import { AIFactory, EmbeddingTaskType } from "esperanto-js";
+import { AIFactory, EmbeddingTaskType } from "@lfnovo/esperanto";
 
 // Query embeddings
 const queryModel = AIFactory.createEmbedding("openai-compatible", "nomic-embed-text", {
@@ -308,7 +308,7 @@ const docModel = AIFactory.createEmbedding("openai-compatible", "nomic-embed-tex
 **Configuration:**
 
 ```typescript
-import { AIFactory } from "esperanto-js";
+import { AIFactory } from "@lfnovo/esperanto";
 
 const transcriber = AIFactory.createSpeechToText(
   "openai-compatible",
@@ -324,7 +324,7 @@ const transcriber = AIFactory.createSpeechToText(
 **Example - Basic Transcription:**
 
 ```typescript
-import { AIFactory } from "esperanto-js";
+import { AIFactory } from "@lfnovo/esperanto";
 
 // Create STT model
 const stt = AIFactory.createSpeechToText("openai-compatible", "faster-whisper-large-v3", {
@@ -373,7 +373,7 @@ for (const audioFile of files) {
 **Configuration:**
 
 ```typescript
-import { AIFactory } from "esperanto-js";
+import { AIFactory } from "@lfnovo/esperanto";
 
 const speaker = AIFactory.createTextToSpeech("openai-compatible", "piper-tts", {
   baseUrl: "http://localhost:8000", // Required
@@ -384,7 +384,7 @@ const speaker = AIFactory.createTextToSpeech("openai-compatible", "piper-tts", {
 **Example - Basic TTS:**
 
 ```typescript
-import { AIFactory } from "esperanto-js";
+import { AIFactory } from "@lfnovo/esperanto";
 
 // Create TTS model
 const tts = AIFactory.createTextToSpeech(
@@ -427,7 +427,7 @@ Some OpenAI-compatible servers (vLLM, llama.cpp, text-generation-webui, etc.) ac
 **Instance-level extras** — applied to every request made by this model instance:
 
 ```typescript
-import { AIFactory } from "esperanto-js";
+import { AIFactory } from "@lfnovo/esperanto";
 
 const model = AIFactory.createLanguage("openai-compatible", "meta-llama/Llama-3-70b", {
   baseUrl: "http://localhost:8000/v1",

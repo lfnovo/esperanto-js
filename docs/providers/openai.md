@@ -45,7 +45,7 @@ OPENAI_API_KEY="sk-..."
 ### Via Factory (Recommended)
 
 ```typescript
-import { AIFactory } from "esperanto-js";
+import { AIFactory } from "@lfnovo/esperanto";
 
 // Language model
 const model = AIFactory.createLanguage("openai", "gpt-4");
@@ -68,7 +68,7 @@ import {
   OpenAIEmbeddingModel,
   OpenAISpeechToTextModel,
   OpenAITextToSpeechModel,
-} from "esperanto-js";
+} from "@lfnovo/esperanto";
 
 // Language model
 const llm = new OpenAILanguageModel("gpt-4", { apiKey: "your-api-key" });
@@ -103,7 +103,7 @@ const tts = new OpenAITextToSpeechModel("tts-1", { apiKey: "your-api-key" });
 **Configuration:**
 
 ```typescript
-import { AIFactory } from "esperanto-js";
+import { AIFactory } from "@lfnovo/esperanto";
 
 const model = AIFactory.createLanguage("openai", "gpt-4", {
   temperature: 0.7,              // Randomness (0.0 - 2.0)
@@ -118,7 +118,7 @@ const model = AIFactory.createLanguage("openai", "gpt-4", {
 **Example - Basic Chat:**
 
 ```typescript
-import { AIFactory } from "esperanto-js";
+import { AIFactory } from "@lfnovo/esperanto";
 
 // Create model
 const model = AIFactory.createLanguage("openai", "gpt-4");
@@ -169,7 +169,7 @@ const response = await model.chatComplete(messages);
 **Configuration:**
 
 ```typescript
-import { AIFactory, EmbeddingTaskType } from "esperanto-js";
+import { AIFactory, EmbeddingTaskType } from "@lfnovo/esperanto";
 
 const model = AIFactory.createEmbedding("openai", "text-embedding-3-large", {
   taskType: EmbeddingTaskType.RETRIEVAL_QUERY,  // Task optimization via prefixes
@@ -181,7 +181,7 @@ const model = AIFactory.createEmbedding("openai", "text-embedding-3-large", {
 **Example - Basic Embeddings:**
 
 ```typescript
-import { AIFactory } from "esperanto-js";
+import { AIFactory } from "@lfnovo/esperanto";
 
 // Create embedding model
 const embedder = AIFactory.createEmbedding("openai", "text-embedding-3-small");
@@ -200,7 +200,7 @@ embeddings.forEach((embedding, i) => {
 **Example - Task-Optimized Embeddings:**
 
 ```typescript
-import { AIFactory, EmbeddingTaskType } from "esperanto-js";
+import { AIFactory, EmbeddingTaskType } from "@lfnovo/esperanto";
 
 // Optimize for search queries
 const queryModel = AIFactory.createEmbedding("openai", "text-embedding-3-large", {
@@ -237,7 +237,7 @@ console.log(`Dimensions: ${embeddings[0].length}`);  // 512
 **Configuration:**
 
 ```typescript
-import { AIFactory } from "esperanto-js";
+import { AIFactory } from "@lfnovo/esperanto";
 
 const transcriber = AIFactory.createSpeechToText("openai", "whisper-1", {
   timeout: 300,  // 5 minutes for large files
@@ -248,7 +248,7 @@ const transcriber = AIFactory.createSpeechToText("openai", "whisper-1", {
 
 ```typescript
 import { readFile } from "node:fs/promises";
-import { AIFactory } from "esperanto-js";
+import { AIFactory } from "@lfnovo/esperanto";
 
 // Create speech-to-text model
 const model = AIFactory.createSpeechToText("openai", "whisper-1");
@@ -317,7 +317,7 @@ if (response.segments) {
 **Configuration:**
 
 ```typescript
-import { AIFactory } from "esperanto-js";
+import { AIFactory } from "@lfnovo/esperanto";
 
 const speaker = AIFactory.createTextToSpeech("openai", "tts-1-hd", {
   timeout: 300,  // 5 minutes timeout
@@ -327,7 +327,7 @@ const speaker = AIFactory.createTextToSpeech("openai", "tts-1-hd", {
 **Example - Basic Speech Generation:**
 
 ```typescript
-import { AIFactory } from "esperanto-js";
+import { AIFactory } from "@lfnovo/esperanto";
 
 // Create text-to-speech model
 const model = AIFactory.createTextToSpeech("openai", "tts-1");

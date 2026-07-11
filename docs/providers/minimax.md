@@ -38,10 +38,10 @@ MINIMAX_API_KEY="your-api-key"
 
 ## Quick Start
 
-All model methods in esperanto-js are async — there is no separate sync/async API.
+All model methods in @lfnovo/esperanto are async — there is no separate sync/async API.
 
 ```typescript
-import { AIFactory } from "esperanto-js";
+import { AIFactory } from "@lfnovo/esperanto";
 
 // Create MiniMax model
 const model = AIFactory.createLanguage("minimax", "MiniMax-M2.5");

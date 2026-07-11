@@ -16,7 +16,7 @@ Embedding models convert text into high-dimensional vectors that capture semanti
 ### Creating an Embedding Model
 
 ```typescript
-import { AIFactory } from "esperanto-js";
+import { AIFactory } from "@lfnovo/esperanto";
 
 // Basic usage
 const embedder = AIFactory.createEmbedding(
@@ -87,7 +87,7 @@ Esperanto supports task-specific optimization across all embedding providers. Pr
 ### Available Task Types
 
 ```typescript
-import { EmbeddingTaskType } from "esperanto-js";
+import { EmbeddingTaskType } from "@lfnovo/esperanto";
 
 // Task types
 EmbeddingTaskType.RETRIEVAL_QUERY;        // Search queries
@@ -172,7 +172,7 @@ const embedder = AIFactory.createEmbedding(
 ### Basic Embedding
 
 ```typescript
-import { AIFactory } from "esperanto-js";
+import { AIFactory } from "@lfnovo/esperanto";
 
 const embedder = AIFactory.createEmbedding("openai", "text-embedding-3-small");
 
@@ -190,7 +190,7 @@ console.log(`Vector dimension: ${vectors[0].length}`);
 ### Task-Optimized Search
 
 ```typescript
-import { AIFactory, EmbeddingTaskType } from "esperanto-js";
+import { AIFactory, EmbeddingTaskType } from "@lfnovo/esperanto";
 
 // Embed documents
 const docEmbedder = AIFactory.createEmbedding(
@@ -266,7 +266,7 @@ console.log(`Small: ${smallVector[0].length} dims`);
 Esperanto returns raw vectors. Use a simple helper (or your favorite math library) for similarity:
 
 ```typescript
-import { AIFactory } from "esperanto-js";
+import { AIFactory } from "@lfnovo/esperanto";
 
 function cosineSimilarity(vec1: number[], vec2: number[]): number {
   let dot = 0;

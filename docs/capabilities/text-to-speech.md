@@ -16,7 +16,7 @@ Text-to-Speech models convert written text into natural-sounding audio. They sup
 ### Creating a Text-to-Speech Model
 
 ```typescript
-import { AIFactory } from "esperanto-js";
+import { AIFactory } from "@lfnovo/esperanto";
 
 // Basic usage
 const speaker = AIFactory.createTextToSpeech(
@@ -179,7 +179,7 @@ const audio = await speaker.generateSpeech("Test audio", "alloy", {
 ### Basic Speech Generation
 
 ```typescript
-import { AIFactory } from "esperanto-js";
+import { AIFactory } from "@lfnovo/esperanto";
 
 const speaker = AIFactory.createTextToSpeech("openai", "tts-1");
 
@@ -221,7 +221,7 @@ await speaker.generateSpeech(text, "alloy", {
 ### Different Audio Formats
 
 ```typescript
-import { AIFactory } from "esperanto-js";
+import { AIFactory } from "@lfnovo/esperanto";
 
 const text = "Testing different audio formats.";
 
@@ -310,7 +310,7 @@ for (const [i, chunk] of chunks.entries()) {
 
 ```typescript
 import { writeFile } from "node:fs/promises";
-import { AIFactory } from "esperanto-js";
+import { AIFactory } from "@lfnovo/esperanto";
 
 const speaker = AIFactory.createTextToSpeech("openai", "tts-1");
 
@@ -327,7 +327,7 @@ await writeFile("play_me.mp3", response.audioData);
 ### Error Handling
 
 ```typescript
-import { AIFactory } from "esperanto-js";
+import { AIFactory } from "@lfnovo/esperanto";
 
 const speaker = AIFactory.createTextToSpeech("openai", "tts-1");
 

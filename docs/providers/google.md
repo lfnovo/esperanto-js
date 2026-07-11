@@ -57,7 +57,7 @@ The `GEMINI_API_BASE_URL` environment variable allows you to override the defaul
 ### Via Factory (Recommended)
 
 ```typescript
-import { AIFactory } from "esperanto-js";
+import { AIFactory } from "@lfnovo/esperanto";
 
 // Language model
 const model = AIFactory.createLanguage("google", "gemini-2.0-flash");
@@ -76,7 +76,7 @@ import {
   GoogleLanguageModel,
   GoogleEmbeddingModel,
   GoogleTextToSpeechModel,
-} from "esperanto-js";
+} from "@lfnovo/esperanto";
 
 // Language model
 const llm = new GoogleLanguageModel("gemini-2.0-flash", { apiKey: "your-api-key" });
@@ -106,7 +106,7 @@ const tts = new GoogleTextToSpeechModel("gemini-3.1-flash-tts-preview", {
 **Configuration:**
 
 ```typescript
-import { AIFactory } from "esperanto-js";
+import { AIFactory } from "@lfnovo/esperanto";
 
 const model = AIFactory.createLanguage("google", "gemini-2.0-flash", {
   temperature: 0.7,              // Randomness (0.0 - 2.0)
@@ -120,7 +120,7 @@ const model = AIFactory.createLanguage("google", "gemini-2.0-flash", {
 **Example - Basic Chat:**
 
 ```typescript
-import { AIFactory } from "esperanto-js";
+import { AIFactory } from "@lfnovo/esperanto";
 
 // Create model
 const model = AIFactory.createLanguage("google", "gemini-2.0-flash");
@@ -182,7 +182,7 @@ const model = AIFactory.createLanguage("google", "gemini-2.0-flash");
 Google has **native API support** for task optimization. The following task types map directly to Gemini API parameters:
 
 ```typescript
-import { EmbeddingTaskType } from "esperanto-js";
+import { EmbeddingTaskType } from "@lfnovo/esperanto";
 
 // Task type mappings (native Gemini API support)
 EmbeddingTaskType.RETRIEVAL_QUERY       // → "RETRIEVAL_QUERY"
@@ -198,7 +198,7 @@ EmbeddingTaskType.FACT_VERIFICATION    // → "FACT_VERIFICATION"
 **Configuration:**
 
 ```typescript
-import { AIFactory, EmbeddingTaskType } from "esperanto-js";
+import { AIFactory, EmbeddingTaskType } from "@lfnovo/esperanto";
 
 const model = AIFactory.createEmbedding("google", "text-embedding-004", {
   taskType: EmbeddingTaskType.RETRIEVAL_QUERY,  // Native optimization
@@ -209,7 +209,7 @@ const model = AIFactory.createEmbedding("google", "text-embedding-004", {
 **Example - Basic Embeddings:**
 
 ```typescript
-import { AIFactory } from "esperanto-js";
+import { AIFactory } from "@lfnovo/esperanto";
 
 // Create embedding model
 const model = AIFactory.createEmbedding("google", "text-embedding-004");
@@ -227,7 +227,7 @@ embeddings.forEach((embedding, i) => {
 **Example - Task-Optimized Embeddings:**
 
 ```typescript
-import { AIFactory, EmbeddingTaskType } from "esperanto-js";
+import { AIFactory, EmbeddingTaskType } from "@lfnovo/esperanto";
 
 // Optimize for search queries (native API support)
 const queryModel = AIFactory.createEmbedding("google", "text-embedding-004", {
@@ -293,7 +293,7 @@ Google's Speech-to-Text capability uses Gemini's audio transcription via the `ge
 **Basic Usage:**
 
 ```typescript
-import { AIFactory } from "esperanto-js";
+import { AIFactory } from "@lfnovo/esperanto";
 
 // Create STT instance
 const model = AIFactory.createSpeechToText("google", "gemini-2.5-flash");
@@ -375,7 +375,7 @@ Google TTS provides 30+ unique voices with distinct personalities:
 **Configuration:**
 
 ```typescript
-import { AIFactory } from "esperanto-js";
+import { AIFactory } from "@lfnovo/esperanto";
 
 const speaker = AIFactory.createTextToSpeech("google", "gemini-3.1-flash-tts-preview", {
   timeout: 300,  // 5 minutes timeout
@@ -385,7 +385,7 @@ const speaker = AIFactory.createTextToSpeech("google", "gemini-3.1-flash-tts-pre
 **Example - Basic Speech Generation:**
 
 ```typescript
-import { AIFactory } from "esperanto-js";
+import { AIFactory } from "@lfnovo/esperanto";
 
 // Create text-to-speech model
 const model = AIFactory.createTextToSpeech("google", "gemini-3.1-flash-tts-preview");

@@ -248,7 +248,7 @@ For detailed configuration, see [Configuration Guide](../configuration.md).
 ### Single Provider Setup
 
 ```typescript
-import { AIFactory } from "esperanto-js";
+import { AIFactory } from "@lfnovo/esperanto";
 
 // All capabilities from one provider
 const llm = AIFactory.createLanguage("openai", "gpt-4");
@@ -260,7 +260,7 @@ const speaker = AIFactory.createTextToSpeech("openai", "tts-1");
 ### Multi-Provider Setup
 
 ```typescript
-import { AIFactory } from "esperanto-js";
+import { AIFactory } from "@lfnovo/esperanto";
 
 // Best-in-class for each capability
 const llm = AIFactory.createLanguage("anthropic", "claude-3-5-sonnet-20241022");
@@ -272,7 +272,7 @@ const speaker = AIFactory.createTextToSpeech("elevenlabs", "eleven_multilingual_
 ### Local/Cloud Hybrid
 
 ```typescript
-import { AIFactory } from "esperanto-js";
+import { AIFactory } from "@lfnovo/esperanto";
 
 // Local models for privacy, cloud for specialized tasks
 const localEmbedder = AIFactory.createEmbedding("ollama", "nomic-embed-text");
@@ -286,7 +286,7 @@ const localEmbedder2 = AIFactory.createEmbedding("ollama", "nomic-embed-text");
 ### Cost-Optimized Setup
 
 ```typescript
-import { AIFactory } from "esperanto-js";
+import { AIFactory } from "@lfnovo/esperanto";
 
 // Free local models
 const llm = AIFactory.createLanguage("ollama", "llama3.2");

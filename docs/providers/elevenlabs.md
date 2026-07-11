@@ -42,10 +42,10 @@ ELEVENLABS_API_KEY="your-api-key"
 
 ## Quick Start
 
-All model methods in esperanto-js are async — there is no separate sync/async API.
+All model methods in @lfnovo/esperanto are async — there is no separate sync/async API.
 
 ```typescript
-import { AIFactory } from "esperanto-js";
+import { AIFactory } from "@lfnovo/esperanto";
 
 // Text-to-speech
 const speaker = AIFactory.createTextToSpeech("elevenlabs", "eleven_multilingual_v2");
@@ -70,7 +70,7 @@ const transcriber = AIFactory.createSpeechToText("elevenlabs", "speech-to-text-1
 Voice settings are configured on the model instance via the `voiceSettings` config key (native ElevenLabs wire keys) and applied to every generation:
 
 ```typescript
-import { AIFactory } from "esperanto-js";
+import { AIFactory } from "@lfnovo/esperanto";
 
 const speaker = AIFactory.createTextToSpeech("elevenlabs", "eleven_multilingual_v2", {
   voiceSettings: {
@@ -86,7 +86,7 @@ const speaker = AIFactory.createTextToSpeech("elevenlabs", "eleven_multilingual_
 **Example - Basic Speech Generation:**
 
 ```typescript
-import { AIFactory } from "esperanto-js";
+import { AIFactory } from "@lfnovo/esperanto";
 
 // Create text-to-speech model
 const model = AIFactory.createTextToSpeech("elevenlabs", "eleven_multilingual_v2");
@@ -205,7 +205,7 @@ for (const [voiceId, voiceInfo] of Object.entries(voices)) {
 **Configuration:**
 
 ```typescript
-import { AIFactory } from "esperanto-js";
+import { AIFactory } from "@lfnovo/esperanto";
 
 const transcriber = AIFactory.createSpeechToText("elevenlabs", "speech-to-text-1", {
   timeout: 300, // 5 minutes for large files (seconds)
@@ -215,7 +215,7 @@ const transcriber = AIFactory.createSpeechToText("elevenlabs", "speech-to-text-1
 **Example - Basic Transcription:**
 
 ```typescript
-import { AIFactory } from "esperanto-js";
+import { AIFactory } from "@lfnovo/esperanto";
 import { readFile } from "node:fs/promises";
 
 // Create speech-to-text model
@@ -261,7 +261,7 @@ console.log(`Transcription: ${response.text}`);
 **Example - Batch Processing:**
 
 ```typescript
-import { AIFactory } from "esperanto-js";
+import { AIFactory } from "@lfnovo/esperanto";
 import { writeFile } from "node:fs/promises";
 import { existsSync } from "node:fs";
 

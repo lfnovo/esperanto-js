@@ -9,7 +9,7 @@ Esperanto provides a **unified tool calling interface** that works consistently 
 ## Quick Start
 
 ```typescript
-import { AIFactory, type Tool } from "esperanto-js";
+import { AIFactory, type Tool } from "@lfnovo/esperanto";
 
 // Define a tool
 const weatherTool: Tool = {
@@ -59,7 +59,7 @@ if (response.choices[0].message.toolCalls) {
 Esperanto provides typed interfaces for tool definitions:
 
 ```typescript
-import type { Tool, ToolFunction } from "esperanto-js";
+import type { Tool, ToolFunction } from "@lfnovo/esperanto";
 
 // ToolFunction defines the function signature
 const fn: ToolFunction = {
@@ -211,7 +211,7 @@ if (message.toolCalls) {
 ### ToolCall Structure
 
 ```typescript
-import type { ToolCall } from "esperanto-js";
+import type { ToolCall } from "@lfnovo/esperanto";
 
 // ToolCall has these fields:
 const toolCall: ToolCall = {
@@ -230,7 +230,7 @@ const toolCall: ToolCall = {
 To continue a conversation after tool calls, send the tool results back to the model:
 
 ```typescript
-import type { ChatMessage } from "esperanto-js";
+import type { ChatMessage } from "@lfnovo/esperanto";
 
 // Initial request
 const messages: ChatMessage[] = [
@@ -279,7 +279,7 @@ if (assistantMessage.toolCalls) {
 ### Complete Multi-Turn Example
 
 ```typescript
-import { AIFactory, type ChatMessage, type Tool } from "esperanto-js";
+import { AIFactory, type ChatMessage, type Tool } from "@lfnovo/esperanto";
 
 // Define tools
 const tools: Tool[] = [
@@ -358,7 +358,7 @@ while (true) {
 Esperanto can validate tool call arguments against the JSON schema:
 
 ```typescript
-import { ToolCallValidationError } from "esperanto-js";
+import { ToolCallValidationError } from "@lfnovo/esperanto";
 
 try {
   const response = await model.chatComplete(messages, {
@@ -384,7 +384,7 @@ Validation uses a built-in JSON-Schema-subset validator — no extra dependency 
 You can also validate tool calls manually:
 
 ```typescript
-import { validateToolCall, validateToolCalls, findToolByName } from "esperanto-js";
+import { validateToolCall, validateToolCalls, findToolByName } from "@lfnovo/esperanto";
 
 // Validate a single tool call
 const tool = findToolByName(tools, toolCall.function.name);

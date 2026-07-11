@@ -130,7 +130,7 @@ Deep dives into specialized features:
 Use one provider for all capabilities:
 
 ```typescript
-import { AIFactory } from "esperanto-js";
+import { AIFactory } from "@lfnovo/esperanto";
 
 // OpenAI for everything
 const llm = AIFactory.createLanguage("openai", "gpt-4o");
@@ -174,7 +174,7 @@ const cloudLlm = AIFactory.createLanguage("anthropic", "claude-3-5-sonnet-202410
 All examples use the **Factory pattern** (recommended):
 
 ```typescript
-import { AIFactory } from "esperanto-js";
+import { AIFactory } from "@lfnovo/esperanto";
 
 const model = AIFactory.createLanguage("provider", "model-name");
 ```
@@ -232,7 +232,7 @@ Unlike the Python library, there are no separate sync/async method pairs — see
 ### External Resources
 
 - **GitHub**: [github.com/lfnovo/esperanto-js](https://github.com/lfnovo/esperanto-js)
-- **npm**: [npmjs.com/package/esperanto-js](https://www.npmjs.com/package/esperanto-js)
+- **npm**: [npmjs.com/package/@lfnovo/esperanto](https://www.npmjs.com/package/@lfnovo/esperanto)
 - **Issues**: [github.com/lfnovo/esperanto-js/issues](https://github.com/lfnovo/esperanto-js/issues)
 - **Python sibling**: [github.com/lfnovo/esperanto](https://github.com/lfnovo/esperanto)
 

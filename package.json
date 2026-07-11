@@ -1,5 +1,5 @@
 {
-  "name": "esperanto-js",
+  "name": "@lfnovo/esperanto",
   "version": "0.1.0",
   "description": "A light-weight, production-ready, unified interface for various AI model providers",
   "keywords": [
@@ -23,7 +23,7 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/lfnovo/esperanto-js"
+    "url": "git+https://github.com/lfnovo/esperanto-js.git"
   },
   "type": "module",
   "module": "dist/index.js",

@@ -9,7 +9,7 @@ The model discovery feature is available through the static `AIFactory.getProvid
 ## Quick Start
 
 ```typescript
-import { AIFactory } from "esperanto-js";
+import { AIFactory } from "@lfnovo/esperanto";
 
 // Discover available models from OpenAI
 const models = await AIFactory.getProviderModels("openai", { apiKey: "your-api-key" });
