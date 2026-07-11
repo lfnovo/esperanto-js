@@ -1,0 +1,56 @@
+{
+  "name": "esperanto-js",
+  "version": "0.1.0",
+  "description": "A light-weight, production-ready, unified interface for various AI model providers",
+  "keywords": [
+    "ai",
+    "llm",
+    "text-to-speech",
+    "speech-to-text",
+    "embeddings",
+    "reranker",
+    "openai",
+    "anthropic",
+    "google",
+    "gemini",
+    "groq",
+    "mistral",
+    "ollama",
+    "elevenlabs",
+    "deepgram"
+  ],
+  "author": "LUIS NOVO <lfnovo@gmail.com>",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/lfnovo/esperanto-js"
+  },
+  "type": "module",
+  "module": "src/index.ts",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "bun build src/index.ts --outdir dist --target node --format esm && tsc -p tsconfig.build.json",
+    "test": "bun test",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.3.0",
+    "typescript": "^5.7.0"
+  },
+  "engines": {
+    "node": ">=18",
+    "bun": ">=1.0"
+  }
+}

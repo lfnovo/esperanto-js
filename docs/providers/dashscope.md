@@ -1,0 +1,128 @@
+# DashScope (Alibaba Cloud Qwen)
+
+## Overview
+
+DashScope is Alibaba Cloud's AI model service platform, providing access to the Qwen family of models through an OpenAI-compatible API. Qwen models offer strong multilingual performance, especially for Chinese and English tasks.
+
+**Supported Capabilities:**
+
+| Capability | Supported | Notes |
+|------------|-----------|-------|
+| Language Models (LLM) | ✅ | Qwen series (qwen-turbo, qwen-plus, qwen-max) |
+| Embeddings | ❌ | Not available via profile (use OpenAI-Compatible) |
+| Reranking | ❌ | Not available |
+| Speech-to-Text | ❌ | Not available |
+| Text-to-Speech | ❌ | Not available |
+
+**Official Documentation:** https://help.aliyun.com/zh/model-studio/
+
+## Prerequisites
+
+### Account Requirements
+- Alibaba Cloud account with DashScope access
+- API key from the DashScope console
+
+### Getting API Keys
+1. Visit https://dashscope.console.aliyun.com/
+2. Navigate to API Keys management
+3. Create and copy your API key
+
+## Environment Variables
+
+```bash
+# DashScope API key (required)
+DASHSCOPE_API_KEY="sk-..."
+
+# Custom base URL (optional, for international endpoint)
+DASHSCOPE_BASE_URL="https://dashscope-intl.aliyuncs.com/compatible-mode/v1"
+```
+
+**Default base URL:** `https://dashscope.aliyuncs.com/compatible-mode/v1`
+
+## Quick Start
+
+All model methods in esperanto-js are async — there is no separate sync/async API.
+
+```typescript
+import { AIFactory } from "esperanto-js";
+
+// Create DashScope model
+const model = AIFactory.createLanguage("dashscope", "qwen-plus");
+
+// Chat completion
+const messages = [{ role: "user", content: "Explain quantum computing" }];
+const response = await model.chatComplete(messages);
+console.log(response.choices[0].message.content);
+```
+
+## Available Models
+
+| Model | Context Window | Best For |
+|-------|---------------|----------|
+| `qwen-turbo` | 128K | Fast, cost-effective tasks |
+| `qwen-plus` | 128K | Balanced performance and cost |
+| `qwen-max` | 32K | Most capable, complex reasoning |
+| `qwen-max-longcontext` | 1M | Very long document processing |
+
+## Features
+
+### Streaming
+
+```typescript
+const model = AIFactory.createLanguage("dashscope", "qwen-plus");
+
+for await (const chunk of model.chatCompleteStream(messages)) {
+  process.stdout.write(chunk.choices[0]?.delta.content ?? "");
+}
+```
+
+### JSON Mode
+
+```typescript
+const model = AIFactory.createLanguage("dashscope", "qwen-plus", {
+  structured: { type: "json" },
+});
+```
+
+### Tool Calling
+
+```typescript
+import type { Tool } from "esperanto-js";
+
+const tools: Tool[] = [
+  {
+    type: "function",
+    function: {
+      name: "get_weather",
+      description: "Get weather for a city",
+      parameters: {
+        type: "object",
+        properties: { city: { type: "string" } },
+        required: ["city"],
+      },
+    },
+  },
+];
+
+const response = await model.chatComplete(messages, { tools });
+```
+
+## Configuration
+
+```typescript
+// With explicit API key
+const model = AIFactory.createLanguage("dashscope", "qwen-plus", {
+  apiKey: "your-key",
+});
+
+// With custom base URL (e.g., international endpoint)
+const intlModel = AIFactory.createLanguage("dashscope", "qwen-plus", {
+  baseUrl: "https://dashscope-intl.aliyuncs.com/compatible-mode/v1",
+});
+```
+
+## Notes
+
+- DashScope uses Alibaba Cloud's OpenAI-compatible endpoint, so all standard Esperanto LLM features (streaming, tool calling, JSON mode) are supported.
+- Some OpenAI-specific parameters like `logit_bias` may not be supported on all models.
+- The `enable_search` DashScope-specific parameter is not exposed through Esperanto's interface. For advanced DashScope features, consider using their native SDK.
